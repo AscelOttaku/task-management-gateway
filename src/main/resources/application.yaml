@@ -1,0 +1,24 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: reroute-task-management
+              uri: ${REROUTE-TASK-MANAGEMENT:http://localhost:8090}
+              predicates:
+                - Path=/auth/**,
+                  /web-api/**,
+                  /generate/qr/**,/read/qr/**,
+                  /api/docs,
+                  /api/health/check,
+                  /categories/**,
+                  /api/users/**
+              filters:
+                - AddRequestHeader=X-GATEWAY-KEY, 6906575a-9ad2-487f-af45-de028c7e8bfa
+            - id: reroute-chat
+              uri: ${REROUTE-TASK-MANAGEMENT:http://localhost:8089}
+              predicates:
+                - Path=/api/chat/**
+              filters:
+                - AddRequestHeader=X-GATEWAY-KEY, 6906575a-9ad2-487f-af45-de028c7e8bfa
